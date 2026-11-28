@@ -21,21 +21,21 @@ subtitle: "CCIS727 Assignment 10 · Justin Williams · all numbers are generated
 
 | Configuration   |   Win |   Runtime [s] |   Coverage [%] |   MAE [px] |   Bad>2 acc. [%] |   Bad>2 all [%] |   Depth MAE [m] |
 |:----------------|------:|--------------:|---------------:|-----------:|-----------------:|----------------:|----------------:|
-| Own-SAD-w5      |     5 |         1.415 |          96.31 |     12.542 |            67.37 |           68.57 |          0.3184 |
-| Own-SAD-w11     |    11 |         1.345 |          96.62 |      9.845 |            53.28 |           54.86 |          0.2445 |
-| Own-SSD-w5      |     5 |         1.303 |          96.79 |     11.752 |            63.31 |           64.49 |          0.2973 |
-| Own-SSD-w11     |    11 |         1.332 |          97.24 |      8.769 |            47.12 |           48.59 |          0.2171 |
-| Own-ZSAD-w5     |     5 |         1.451 |          99.69 |      3.889 |            21.94 |           22.18 |          0.1008 |
-| Own-ZSAD-w11    |    11 |         1.399 |          99.76 |      2.610 |            13.54 |           13.74 |          0.0693 |
-| Own-ZSAD-w11+LR |    11 |         1.544 |          88.85 |      1.454 |             7.82 |           18.09 |          0.0404 |
-| CV-BM-w5        |     5 |         0.027 |          65.56 |      2.370 |            11.79 |           42.16 |          0.0612 |
-| CV-BM-w11       |    11 |         0.038 |          72.59 |      1.108 |             4.81 |           30.91 |          0.0300 |
-| CV-SGBM-w5      |     5 |         0.150 |          86.49 |      0.975 |             5.23 |           18.03 |          0.0262 |
-| CV-SGBM-w11     |    11 |         0.129 |          83.03 |      1.075 |             5.85 |           21.83 |          0.0286 |
+| Own-SAD-w5      |     5 |         0.905 |          96.31 |     12.542 |            67.37 |           68.57 |          0.3184 |
+| Own-SAD-w11     |    11 |         0.914 |          96.62 |      9.845 |            53.28 |           54.86 |          0.2445 |
+| Own-SSD-w5      |     5 |         0.820 |          96.79 |     11.752 |            63.31 |           64.49 |          0.2973 |
+| Own-SSD-w11     |    11 |         0.853 |          97.24 |      8.769 |            47.12 |           48.59 |          0.2171 |
+| Own-ZSAD-w5     |     5 |         0.764 |          99.69 |      3.889 |            21.94 |           22.18 |          0.1008 |
+| Own-ZSAD-w11    |    11 |         0.935 |          99.76 |      2.610 |            13.54 |           13.74 |          0.0693 |
+| Own-ZSAD-w11+LR |    11 |         1.070 |          88.85 |      1.454 |             7.82 |           18.09 |          0.0404 |
+| CV-BM-w5        |     5 |         0.024 |          65.56 |      2.370 |            11.79 |           42.16 |          0.0612 |
+| CV-BM-w11       |    11 |         0.023 |          72.59 |      1.108 |             4.81 |           30.91 |          0.0300 |
+| CV-SGBM-w5      |     5 |         0.094 |          86.49 |      0.975 |             5.23 |           18.03 |          0.0262 |
+| CV-SGBM-w11     |    11 |         0.091 |          83.03 |      1.075 |             5.85 |           21.83 |          0.0286 |
 
 ![Disparity maps of all configurations on the same colour scale (black = invalid).](../outputs/figures/disparity_grid.png){width=90%}
 
-**Accuracy vs. coverage.** Raw SAD/SSD fail almost everywhere (Own-SAD-w11: MAE 9.85 px, bad>2 all 54.86 %), explained in §5. With the brightness offset removed, Own-ZSAD-w11 has the lowest *bad>2 all* of all methods (13.74 %) because it answers almost everywhere (99.76 % coverage), but its accepted pixels are less accurate (bad>2 acc. 13.54 %) than SGBM-w5 (5.23 % at 86.49 % coverage). StereoBM is the most conservative: BM-w11 has only 4.81 % bad accepted pixels but covers 72.59 %. **Window size:** for the local matchers w = 11 beats w = 5 (ZSAD bad>2 acc. 21.94 → 13.54 %) because larger windows average out noise on weak texture, at the price of "foreground fattening" at depth edges; SGBM already regularises with P1/P2, so its larger window mostly fattens edges (bad>2 acc. 5.23 → 5.85 %). **Runtime:** our NumPy matcher takes 1.399 s (ZSAD-w11) versus 0.038 s for BM-w11 and 0.150 s for SGBM-w5 (single-threaded optimised C++). A coverage-vs-error scatter plot of all configurations is saved as `outputs/figures/tradeoff.png`.
+**Accuracy vs. coverage.** Raw SAD/SSD fail almost everywhere (Own-SAD-w11: MAE 9.85 px, bad>2 all 54.86 %), explained in §5. With the brightness offset removed, Own-ZSAD-w11 has the lowest *bad>2 all* of all methods (13.74 %) because it answers almost everywhere (99.76 % coverage), but its accepted pixels are less accurate (bad>2 acc. 13.54 %) than SGBM-w5 (5.23 % at 86.49 % coverage). StereoBM is the most conservative: BM-w11 has only 4.81 % bad accepted pixels but covers 72.59 %. **Window size:** for the local matchers w = 11 beats w = 5 (ZSAD bad>2 acc. 21.94 → 13.54 %) because larger windows average out noise on weak texture, at the price of "foreground fattening" at depth edges; SGBM already regularises with P1/P2, so its larger window mostly fattens edges (bad>2 acc. 5.23 → 5.85 %). **Runtime:** our NumPy matcher takes 0.935 s (ZSAD-w11) versus 0.023 s for BM-w11 and 0.094 s for SGBM-w5 (single-threaded optimised C++). A coverage-vs-error scatter plot of all configurations is saved as `outputs/figures/tradeoff.png`.
 
 ## 3. Depth and reconstruction
 
