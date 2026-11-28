@@ -1,0 +1,82 @@
+{
+  "scene": "Adirondack",
+  "width": 718,
+  "height": 496,
+  "f_px": 1038.018,
+  "cx0_px": 322.037,
+  "cx1_px": 375.308,
+  "cy_px": 243.393,
+  "doffs_px": 53.271,
+  "baseline_m": 0.17625200000000002,
+  "ndisp": 73,
+  "vmin": 8,
+  "vmax": 65,
+  "search_d_min": 0,
+  "search_d_max": 72,
+  "opencv_num_disparities": 80,
+  "n_pixels": 356128,
+  "n_ref_valid": 325114,
+  "n_occluded": 29804,
+  "n_no_gt": 1210,
+  "ref_valid_pct": 91.29133345314044,
+  "gt_disp_min": 9.463027954101562,
+  "gt_disp_max": 63.0447998046875,
+  "gt_z_min_m": 1.5728967934124722,
+  "gt_z_max_m": 2.9163239553158413,
+  "gt_z_median_m": 2.1655286537624194,
+  "dZ_1px_at_gt_zmin_m": 0.013522640914249078,
+  "dZ_1px_at_gt_zmax_m": 0.046487114735395706,
+  "dZ_1px_at_gt_zmed_m": 0.025632379878366845,
+  "photometric_mean_signed_diff": 6.749143600463867,
+  "photometric_mean_abs_diff": 7.048210620880127,
+  "mean_gray_left": 124.62366485595703,
+  "mean_gray_right": 116.87073516845703,
+  "zero_mean_k": 9,
+  "repeats": 5,
+  "opencv_threads": 1,
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.5.5",
+  "python": "3.13.15",
+  "cpu": "x86_64",
+  "regions": {
+    "textured_map": [
+      70,
+      10,
+      280,
+      160
+    ],
+    "chair_back": [
+      470,
+      10,
+      700,
+      215
+    ]
+  },
+  "clouds": {
+    "Own-ZSAD-w11+LR": {
+      "ply": "outputs/pointclouds/Own-ZSAD-w11+LR.ply",
+      "n_points": 297451,
+      "z_min_m": 1.4604557202864192,
+      "z_max_m": 3.4000462984586997,
+      "z_median_m": 2.1463726638526124
+    },
+    "CV-SGBM-w5": {
+      "ply": "outputs/pointclouds/CV-SGBM-w5.ply",
+      "n_points": 290529,
+      "z_min_m": 1.5743491098843891,
+      "z_max_m": 3.093239585703176,
+      "z_median_m": 2.113020939740251
+    },
+    "GroundTruth": {
+      "ply": "outputs/pointclouds/GroundTruth.ply",
+      "n_points": 325114,
+      "z_min_m": 1.5728967934124722,
+      "z_max_m": 2.9163239553158413,
+      "z_median_m": 2.1655286537624194
+    }
+  },
+  "main_configs": [
+    "Own-ZSAD-w11+LR",
+    "CV-SGBM-w5"
+  ]
+}

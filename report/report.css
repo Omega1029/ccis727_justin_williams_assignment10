@@ -1,0 +1,20 @@
+@page { size: Letter; margin: 12mm 13mm 12mm 13mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.6pt; line-height: 1.32; color: #111; max-width: none; margin: 0; background: #fff; }
+h1 { font-size: 15pt; margin: 0 0 2pt 0; }
+h2 { font-size: 11.5pt; margin: 9pt 0 3pt 0; border-bottom: 1px solid #bbb; }
+h3 { font-size: 10pt; margin: 6pt 0 2pt 0; }
+p, li { margin: 2pt 0 4pt 0; text-align: justify; }
+ul, ol { margin: 0 0 4pt 0; padding-left: 16pt; }
+table { border-collapse: collapse; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7.6pt; margin: 4pt auto 6pt auto; }
+th, td { border-bottom: 1px solid #ccc; padding: 1.5pt 5pt; }
+th { border-bottom: 1.5px solid #444; background: #f3f3f3; }
+figure { margin: 4pt 0 6pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 8pt; color: #333; text-align: left; margin-top: 1pt; }
+code { font-size: 8.4pt; }
+pre { font-size: 7.8pt; background: #f6f6f6; padding: 4pt; }
+.subtitle, header p { font-size: 9pt; }
+header { margin-bottom: 4pt; }
+.small { font-size: 8pt; }
+img.w100 { width: 100%; }
+.cap { font-size: 8pt; color: #333; margin-top: 0; }
