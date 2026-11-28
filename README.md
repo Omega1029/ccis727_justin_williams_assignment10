@@ -4,7 +4,7 @@ A small, reproducible stereo pipeline that turns the rectified Middlebury **Adir
 disparity maps, metric depth maps and coloured 3-D point clouds, evaluates every configuration
 against ground truth, and builds the PDF report.
 
-- **GitHub repository:** _TODO: add link_
+- **GitHub repository:** https://github.com/Omega1029/ccis727_justin_williams_assignment10
 - **Demo video (2–3 min):** _TODO: add link_ (shot list: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md))
 - **Report:** [`report/report.pdf`](report/report.pdf) (source: `report/report_template.md`, filled from the CSVs into `report/report.md`)
 
